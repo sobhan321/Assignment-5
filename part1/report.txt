@@ -1,0 +1,48 @@
+Name: Sobhan Hussaini
+File: report.txt
+Date: 15 December 2026
+Short answers for the Accessibility troubleshooting challenge.
+
+
+COLOR
+I tested the old colors with the WebAIM contrast checker:
+- Dark text (#2a2a2a) on green (#008000) = 2.79:1 (fail)
+- White title on the page background (#dde) = 1.34:1 (fail)
+- Black menu links on green (#008000) = 4.08:1 (fail for normal text)
+Fix: I changed the green to a very light green (#e6f2e6) and made the title dark (#2a2a2a). The new contrast is about 12:1 or higher, so it passes.
+
+
+SEMANTIC HTML
+1. With the Windows Narrator screen reader:
+- The H key said "No next heading", so there were no real headings.
+- The D key only found "main" and "footer". The menu was not found.
+- The article was read as one block with no breaks, and the titles were not read as headings.
+2. I changed the <font> tags to h1, h2 and h3, and put the text in <p> tags. I removed the <br> tags and updated the CSS.
+3. The menu should use the <nav> element. I changed it (and the header to <header>) and updated the CSS.
+
+
+IMAGES
+I added alt text to both images, so a screen reader can describe them.
+
+
+AUDIO PLAYER
+1. For deaf users, I added a text transcript under the player.
+2. For old browsers, I added download links (MP3 and OGG) inside the <audio> tag.
+
+
+FORMS
+1. Search box: I added a label that is hidden on the screen but a screen reader can read it (class visually-hidden). I also added aria-label="Search".
+2. Comment form: I put the text inside <label for="..."> tags that match the id of each input.
+
+
+SHOW/HIDE COMMENTS
+It was a <div>, so the Tab key could not reach it. I changed it to a <button>. Now Tab focuses it and Enter opens and closes the comments.
+
+
+TABLE
+I changed the top row to <th scope="col"> and the row names to <th scope="row">. I also added a <caption> that explains what the table shows.
+
+
+TWO MORE IDEAS
+1. Add a "Skip to main content" link at the top, so keyboard users can skip the menu.
+2. Remove min-width: 1024px and make the layout work on small screens, so people can zoom or use a phone.
