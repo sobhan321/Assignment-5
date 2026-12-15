@@ -1,3 +1,10 @@
+/*
+Name: Sobhan Hussaini
+File: main.js
+Date: 15 December 2026
+JavaScript for showing and hiding the comments and adding new comments on the bear article page.
+*/
+
 // functionality for showing/hiding the comments section
 
 const showHideBtn = document.querySelector('.show-hide');
